@@ -1,0 +1,241 @@
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import Navbar from "./components/Navbar";
+import HomeSection from "./components/HomeSection";
+import AboutSection from "./components/AboutSection";
+import PortfolioSection from "./components/PortfolioSection";
+import ServicesSection from "./components/ServicesSection";
+import ContactSection from "./components/ContactSection";
+import { Sparkles, ArrowRight, Instagram, Youtube, Twitter, Film, Radio, Layers, Volume2, ArrowUp } from "lucide-react";
+
+export default function App() {
+  const [activeSection, setActiveSection] = useState("home");
+  const [loading, setLoading] = useState(true);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  // Auto-detection of scrolling bounds to highlight current Nav link
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ["home", "about", "portfolio", "services", "contact"];
+      const scrollPos = window.scrollY + window.innerHeight / 3;
+
+      for (const sectionId of sections) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            setActiveSection(sectionId);
+            break;
+          }
+        }
+      }
+
+      setShowScrollTop(window.scrollY > 800);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Set timeout for elegant cinematic loader
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleNavigate = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      setActiveSection(sectionId);
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <div id="app-root" className="min-h-screen bg-warm-cream text-charcoal-dark font-sans relative antialiased selection:bg-terracotta selection:text-white">
+      {/* Dynamic Splash Cinematic Intro Loader */}
+      <AnimatePresence>
+        {loading && (
+          <motion.div
+            id="cinematic-loader"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
+            className="fixed inset-0 bg-charcoal-dark z-100 flex flex-col items-center justify-center text-center px-6"
+          >
+            <div className="flex flex-col items-center">
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.5 }}
+                className="w-12 h-12 rounded-full border border-copper-gold/30 flex items-center justify-center mb-6"
+              >
+                <Sparkles className="w-5 h-5 text-terracotta animate-pulse" />
+              </motion.div>
+
+              <motion.h2
+                initial={{ opacity: 0, tracking: "0.1em" }}
+                animate={{ opacity: 1, tracking: "0.15em" }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="font-display font-light text-sm uppercase text-white tracking-widest"
+              >
+                ARIS GREY
+              </motion.h2>
+
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: 64 }}
+                transition={{ duration: 1, delay: 0.4 }}
+                className="h-[1px] bg-copper-gold/40 my-3"
+              />
+
+              <motion.span
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.6 }}
+                transition={{ duration: 0.5, delay: 0.6 }}
+                className="font-mono text-[9px] tracking-wider text-warm-cream uppercase"
+              >
+                Storytelling & Cinema
+              </motion.span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Main Content Hub */}
+      {!loading && (
+        <motion.div
+          id="main-content"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+        >
+          {/* Global Sticky Capsule Navbar */}
+          <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+
+          {/* Home Section */}
+          <HomeSection onNavigate={handleNavigate} />
+
+          {/* About Section */}
+          <AboutSection />
+
+          {/* Portfolio Section */}
+          <PortfolioSection />
+
+          {/* Services Section */}
+          <ServicesSection />
+
+          {/* Contact Section */}
+          <ContactSection />
+
+          {/* Dynamic Footer */}
+          <footer id="main-footer" className="bg-charcoal-dark text-warm-cream border-t border-white/5 py-16">
+            <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 text-left">
+              {/* Brand Col */}
+              <div className="md:col-span-5 flex flex-col items-start">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white text-charcoal-dark overflow-hidden">
+                    <Sparkles className="w-4 h-4 text-terracotta" />
+                  </div>
+                  <span className="font-display font-semibold tracking-wider text-xs uppercase text-white">
+                    ARIS GREY
+                  </span>
+                </div>
+                <p className="font-sans text-xs text-warm-cream/60 leading-relaxed max-w-sm mb-6">
+                  Creative Director, fine-art digital essayist, and cinematic designer engineering high-performance spatial narratives. Based in London & NYC.
+                </p>
+                <div className="flex gap-4 text-warm-cream/65">
+                  <a href="https://youtube.com" target="_blank" rel="noreferrer" className="hover:text-terracotta transition-colors">
+                    <Youtube className="w-4.5 h-4.5" />
+                  </a>
+                  <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-terracotta transition-colors">
+                    <Instagram className="w-4.5 h-4.5" />
+                  </a>
+                  <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-terracotta transition-colors">
+                    <Twitter className="w-4.5 h-4.5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Navigation Cols */}
+              <div className="md:col-span-3 flex flex-col items-start">
+                <h5 className="font-mono text-[9px] uppercase tracking-widest text-copper-gold font-bold mb-4">
+                  // Navigation Directory
+                </h5>
+                <ul className="space-y-2.5 font-display text-xs tracking-wider uppercase">
+                  {["home", "about", "portfolio", "services", "contact"].map((sec) => (
+                    <li key={sec}>
+                      <button
+                        onClick={() => handleNavigate(sec)}
+                        className={`hover:text-terracotta transition-colors cursor-pointer ${
+                          activeSection === sec ? "text-terracotta font-medium" : "text-warm-cream/70"
+                        }`}
+                      >
+                        {sec}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Disclaimer / Meta parameters */}
+              <div className="md:col-span-4 flex flex-col items-start justify-between">
+                <div>
+                  <h5 className="font-mono text-[9px] uppercase tracking-widest text-copper-gold font-bold mb-4">
+                    // Platform Credentials
+                  </h5>
+                  <div className="space-y-2 text-warm-cream/65 font-mono text-[9px]">
+                    <div className="flex gap-2">
+                      <span className="text-terracotta">CORE:</span>
+                      <span>Vite + React 19 Engine</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-terracotta">STYLING:</span>
+                      <span>Tailwind CSS v4 with Fluid Grids</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <span className="text-terracotta">STATUS:</span>
+                      <span className="flex items-center gap-1">
+                        <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        Live in Production Mode
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-8 text-[9px] font-mono text-warm-cream/40 w-full border-t border-white/5 mt-6">
+                  &copy; {new Date().getFullYear()} Aris Grey Media House. All rights reserved. <br />
+                  Crafted using elite structural proportions.
+                </div>
+              </div>
+            </div>
+          </footer>
+        </motion.div>
+      )}
+
+      {/* Floating Scroll Top Pin */}
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            id="scroll-to-top-button"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            onClick={scrollToTop}
+            className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-charcoal-dark border border-copper-gold/25 hover:bg-terracotta text-warm-cream transition-all hover:-translate-y-1 shadow-xl cursor-pointer"
+            title="Scroll to Top"
+          >
+            <ArrowUp className="w-4 h-4" />
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Creator Portfolio",
+  "description": "A modern, minimalist portfolio website for a top-class content creator, absolute-class aesthetics, fluid transitions, and fully responsive layouts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
