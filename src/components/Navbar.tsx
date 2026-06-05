@@ -1,6 +1,18 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, forwardRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Sparkles, Instagram, Youtube, Twitter, Radio } from "lucide-react";
+import {
+  Menu,
+  X,
+  Sparkles,
+  Instagram,
+  Youtube,
+  Twitter,
+  Radio,
+  Linkedin,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
+const logo = "/src/assets/images/IMG_0027.png";
 
 interface NavbarProps {
   activeSection: string;
@@ -37,36 +49,57 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
       <nav
         id="main-nav"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 pad-safe ${
-          scrolled ? "py-3 bg-warm-cream/85 backdrop-blur-md shadow-xs border-b border-copper-gold/10" : "py-6 bg-transparent"
+          scrolled
+            ? "py-3 bg-warm-cream/85 backdrop-blur-md shadow-xs border-b border-copper-gold/10"
+            : "py-6 bg-transparent"
         }`}
       >
-        <div id="nav-container" className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <div
+          id="nav-container"
+          className="max-w-[1440px] mx-auto px-6 flex items-center justify-between"
+        >
           {/* Logo / Brand Mark */}
           <button
             id="brand-logo"
             onClick={() => handleItemClick("home")}
             className="flex items-center gap-2 group cursor-pointer"
           >
-            <div id="logo-icon-container" className="relative flex items-center justify-center w-9 h-9 rounded-full bg-charcoal-dark text-warm-cream overflow-hidden">
+            <div
+              id="logo-icon-container"
+              className="relative flex items-center justify-center w-9 h-9 rounded-full text-warm-cream overflow-hidden"
+            >
               <motion.div
                 animate={{ rotate: scrolled ? 360 : 0 }}
                 transition={{ duration: 0.8, ease: "easeInOut" }}
               >
-                <Sparkles className="w-4.5 h-4.5 text-copper-gold group-hover:text-terracotta transition-colors" />
+                <img
+                  src={logo}
+                  alt="Ibeawuchi Oluchi"
+                  className="w-full h-full object-cover"
+                />
               </motion.div>
             </div>
             <div id="logo-text-wrapper" className="flex flex-col text-left">
-              <span id="logo-title" className="font-display font-semibold tracking-wider text-xs uppercase text-charcoal-dark">
-                ARIS GREY
+              <span
+                id="logo-title"
+                className="font-display font-semibold tracking-wider text-xs uppercase text-charcoal-dark"
+              >
+                IBEAWUCHI OLUCHI
               </span>
-              <span id="logo-subtitle" className="font-mono text-[9px] tracking-widest text-copper-gold uppercase leading-none">
-                Storyteller & Creator
+              <span
+                id="logo-subtitle"
+                className="font-mono text-[9px] tracking-widest text-copper-gold uppercase leading-none"
+              >
+                Digital Strategist & Creator
               </span>
             </div>
           </button>
 
           {/* Desktop Navigation */}
-          <div id="desktop-nav" className="hidden md:flex items-center gap-1.5 p-1 rounded-full bg-warm-sand/50 border border-copper-gold/5">
+          <div
+            id="desktop-nav"
+            className="hidden md:flex items-center gap-1.5 p-1 rounded-full bg-warm-sand/50 border border-copper-gold/5"
+          >
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -75,7 +108,9 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
                   id={`nav-item-${item.id}`}
                   onClick={() => handleItemClick(item.id)}
                   className={`relative px-4 py-1.5 rounded-full font-display text-xs tracking-wider uppercase transition-colors duration-300 cursor-pointer ${
-                    isActive ? "text-warm-cream font-medium" : "text-charcoal-dark/70 hover:text-charcoal-dark hover:bg-warm-sand"
+                    isActive
+                      ? "text-warm-cream font-medium"
+                      : "text-charcoal-dark/70 hover:text-charcoal-dark hover:bg-warm-sand"
                   }`}
                 >
                   {isActive && (
@@ -83,7 +118,11 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
                       layoutId="nav-bg"
                       id="active-nav-indicator"
                       className="absolute inset-0 bg-charcoal-dark rounded-full -z-1"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 30,
+                      }}
                     />
                   )}
                   {item.label}
@@ -93,18 +132,55 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
           </div>
 
           {/* Socials & Action Button */}
-          <div id="nav-actions-wrapper" className="hidden md:flex items-center gap-4">
+          <div
+            id="nav-actions-wrapper"
+            className="hidden md:flex items-center gap-4"
+          >
             <div className="flex items-center gap-3 text-charcoal-dark/60">
-              <a href="https://youtube.com" target="_blank" rel="noreferrer" className="hover:text-terracotta transition-colors" title="YouTube Channel">
-                <Youtube className="w-4 h-4" />
+              {/* WhatsApp */}
+              <a
+                href="http://wa.me/+2348145337672"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-terracotta transition-colors"
+                title="WhatsApp Chat"
+              >
+                <MessageCircle className="w-4 h-4" />{" "}
+                {/* Swap with MessageCircle if your icon pack doesn't have branded WhatsApp */}
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-terracotta transition-colors" title="Instagram Feed">
-                <Instagram className="w-4 h-4" />
+
+              {/* LinkedIn */}
+              <a
+                href="https://www.linkedin.com/in/ibeawuchi-oluchi-11a9a6309?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-terracotta transition-colors"
+                title="LinkedIn Profile"
+              >
+                <Linkedin className="w-4 h-4" />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-terracotta transition-colors" title="Twitter Profile">
-                <Twitter className="w-4 h-4" />
+
+              {/* TikTok */}
+              <a
+                href="https://tiktok.com/@iam_ivo0"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-terracotta transition-colors"
+                title="TikTok Feed"
+              >
+                <TikTok className="w-4 h-4" />
+              </a>
+
+              {/* Email */}
+              <a
+                href="mailto:ibeawuchioluchi96@gmail.com"
+                className="hover:text-terracotta transition-colors"
+                title="Send an Email"
+              >
+                <Mail className="w-4 h-4" />
               </a>
             </div>
+
             <button
               id="cta-nav-button"
               onClick={() => handleItemClick("contact")}
@@ -145,21 +221,67 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
                     id={`mobile-nav-${item.id}`}
                     onClick={() => handleItemClick(item.id)}
                     className={`py-2 text-left font-display text-sm tracking-widest uppercase transition-all flex items-center justify-between border-b border-copper-gold/5 ${
-                      isActive ? "text-terracotta font-medium translate-x-1" : "text-charcoal-dark/70"
+                      isActive
+                        ? "text-terracotta font-medium translate-x-1"
+                        : "text-charcoal-dark/70"
                     }`}
                   >
                     <span>{item.label}</span>
-                    <span className="font-mono text-[9px] text-copper-gold/50">0{navItems.indexOf(item) + 1}</span>
+                    <span className="font-mono text-[9px] text-copper-gold/50">
+                      0{navItems.indexOf(item) + 1}
+                    </span>
                   </button>
                 );
               })}
             </div>
 
-            <div id="mobile-nav-footer" className="flex items-center justify-between pt-4 border-t border-copper-gold/10">
+            <div
+              id="mobile-nav-footer"
+              className="flex items-center justify-between pt-4 border-t border-copper-gold/10"
+            >
               <div className="flex gap-4 text-charcoal-dark/60">
-                <a href="https://youtube.com" className="hover:text-terracotta transition-colors"><Youtube className="w-4.5 h-4.5" /></a>
-                <a href="https://instagram.com" className="hover:text-terracotta transition-colors"><Instagram className="w-4.5 h-4.5" /></a>
-                <a href="https://twitter.com" className="hover:text-terracotta transition-colors"><Twitter className="w-4.5 h-4.5" /></a>
+                {/* WhatsApp */}
+                <a
+                  href="http://wa.me/+2348145337672"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-terracotta transition-colors"
+                  title="WhatsApp Chat"
+                >
+                  <MessageCircle className="w-4 h-4" />{" "}
+                  {/* Swap with MessageCircle if your icon pack doesn't have branded WhatsApp */}
+                </a>
+
+                {/* LinkedIn */}
+                <a
+                  href="https://www.linkedin.com/in/ibeawuchi-oluchi-11a9a6309?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-terracotta transition-colors"
+                  title="LinkedIn Profile"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+
+                {/* TikTok */}
+                <a
+                  href="https://tiktok.com/@iam_ivo0"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-terracotta transition-colors"
+                  title="TikTok Feed"
+                >
+                  <TikTok className="w-4 h-4" />
+                </a>
+
+                {/* Email */}
+                <a
+                  href="mailto:ibeawuchioluchi96@gmail.com"
+                  className="hover:text-terracotta transition-colors"
+                  title="Send an Email"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
               </div>
               <button
                 id="cta-mobile-nav"
@@ -175,3 +297,29 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
     </>
   );
 }
+
+export const TikTok = forwardRef<
+  SVGSVGElement,
+  React.ComponentPropsWithoutRef<"svg">
+>(({ className, ...props }, ref) => {
+  return (
+    <svg
+      ref={ref}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      className={`lucide lucide-tiktok ${className || ""}`}
+      {...props}
+    >
+      <path d="M9 12a4 4 0 1 0 4 4V2a5 5 0 0 0 5 5" />
+    </svg>
+  );
+});
+
+TikTok.displayName = "TikTok";

@@ -2,18 +2,57 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import SectionHeader from "./SectionHeader";
 import { ServicePackage } from "../types";
-import { Video, Edit3, Speech, Play, ArrowUpRight, Check, DollarSign, Calculator, HelpCircle } from "lucide-react";
+import {
+  Video,
+  Edit3,
+  Speech,
+  Play,
+  ArrowUpRight,
+  Check,
+  DollarSign,
+  Calculator,
+  HelpCircle,
+} from "lucide-react";
 
 export default function ServicesSection() {
   const customOptions = [
-    { id: "directing", label: "Directing & Cine Shooting (ARRI Setup)", price: 4500, desc: "Ultra high-end production, pro light design, audio rigs." },
-    { id: "writing", label: "Creative Writing, Structure & Scripting", price: 1500, desc: "Aesthetic formatting, hooks optimization, literary essay structures." },
-    { id: "color", label: "DaVinci Resolve Color Grade & Film Emulation", price: 1200, desc: "Photochemical looks, Dehancer film profiles, color cohesion maps." },
-    { id: "sound", label: "Custom Sound Design & Acoustic Loops", price: 1000, desc: "Binaural soundscapes, customized scoring, Foley design, audio mastering." },
-    { id: "socials", label: "Multi-Platform Social Distribution Cuts", price: 800, desc: "Optimized aspect ratios (9:16, 4:5), pacing loops for TikTok/YT Shorts." },
+    {
+      id: "directing",
+      label: "Directing & Cine Shooting (ARRI Setup)",
+      price: 4500,
+      desc: "Ultra high-end production, pro light design, audio rigs.",
+    },
+    {
+      id: "writing",
+      label: "Creative Writing, Structure & Scripting",
+      price: 1500,
+      desc: "Aesthetic formatting, hooks optimization, literary essay structures.",
+    },
+    {
+      id: "color",
+      label: "DaVinci Resolve Color Grade & Film Emulation",
+      price: 1200,
+      desc: "Photochemical looks, Dehancer film profiles, color cohesion maps.",
+    },
+    {
+      id: "sound",
+      label: "Custom Sound Design & Acoustic Loops",
+      price: 1000,
+      desc: "Binaural soundscapes, customized scoring, Foley design, audio mastering.",
+    },
+    {
+      id: "socials",
+      label: "Multi-Platform Social Distribution Cuts",
+      price: 800,
+      desc: "Optimized aspect ratios (9:16, 4:5), pacing loops for TikTok/YT Shorts.",
+    },
   ];
 
-  const [selectedAddons, setSelectedAddons] = useState<string[]>(["directing", "writing", "color"]);
+  const [selectedAddons, setSelectedAddons] = useState<string[]>([
+    "directing",
+    "writing",
+    "color",
+  ]);
 
   const toggleAddon = (addonId: string) => {
     if (selectedAddons.includes(addonId)) {
@@ -32,12 +71,13 @@ export default function ServicesSection() {
       id: "narrative-spot",
       title: "Cinematic Narrative Spot",
       price: 8500,
-      description: "Full production suite to translate your brand purpose into a breathtaking cinematic short documentary.",
+      description:
+        "Full production suite to translate your brand purpose into a breathtaking cinematic short documentary.",
       deliverables: [
         "1x 3-Minute Narrative Film",
         "2x 30s High-Performance Cutdowns",
         "Full Scripting & Production Sourcing",
-        "Professional Sound & Resolve Grading"
+        "Professional Sound & Resolve Grading",
       ],
       turnaround: "4 - 6 Weeks",
     },
@@ -45,20 +85,24 @@ export default function ServicesSection() {
       id: "visual-philosophy",
       title: "Philosophy Essay & Research",
       price: 4200,
-      description: "In-depth literary content creation. Perfect for newsletters or visual channel sponsorship integrations.",
+      description:
+        "In-depth literary content creation. Perfect for newsletters or visual channel sponsorship integrations.",
       deliverables: [
         "Complete 3,000 Word Essay/Script",
         "Graphic & Typography Design System",
         "Storyboard Compilation",
-        "1-on-1 Creative Direction Review"
+        "1-on-1 Creative Direction Review",
       ],
       turnaround: "2 - 3 Weeks",
     },
   ];
 
   return (
-    <section id="services" className="py-24 border-t border-copper-gold/10 relative">
-      <div className="max-w-7xl mx-auto px-6">
+    <section
+      id="services"
+      className="py-24 border-t border-copper-gold/10 relative hidden"
+    >
+      <div className="max-w-[1440px] mx-auto px-6">
         <SectionHeader
           index="03"
           title="Creative Packages & Consulting"
@@ -66,7 +110,10 @@ export default function ServicesSection() {
         />
 
         {/* Standard Packages Row */}
-        <div id="packages-container" className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+        <div
+          id="packages-container"
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20"
+        >
           {packages.map((pkg) => (
             <div
               key={pkg.id}
@@ -109,7 +156,10 @@ export default function ServicesSection() {
                 </span>
                 <ul className="space-y-3 w-full mb-8">
                   {pkg.deliverables.map((del, i) => (
-                    <li key={i} className="flex items-center gap-2.5 font-sans text-xs text-charcoal-dark/75">
+                    <li
+                      key={i}
+                      className="flex items-center gap-2.5 font-sans text-xs text-charcoal-dark/75"
+                    >
                       <div className="p-0.5 bg-charcoal-dark text-warm-cream rounded-xs flex items-center justify-center">
                         <Check className="w-3 h-3 text-copper-gold" />
                       </div>
@@ -131,7 +181,10 @@ export default function ServicesSection() {
         </div>
 
         {/* Dynamic Estimated Cost Calculator */}
-        <div id="quote-calculator" className="p-8 rounded-xl bg-charcoal-dark text-warm-cream border border-copper-gold/15 relative overflow-hidden">
+        <div
+          id="quote-calculator"
+          className="p-8 rounded-xl bg-charcoal-dark text-warm-cream border border-copper-gold/15 relative overflow-hidden"
+        >
           {/* Decorative scanner lines for cinematic theme */}
           <div className="absolute top-0 right-0 p-6 opacity-5 pointer-events-none">
             <Calculator className="w-32 h-32 text-copper-gold" />
@@ -150,7 +203,8 @@ export default function ServicesSection() {
                 Tailor Your Storytelling Suite
               </h4>
               <p className="font-sans text-xs text-warm-cream/70 leading-relaxed mb-8">
-                Select custom artistic procedures below to dynamically calibrate a project scope quote matching Aris Grey's technical standards.
+                Select custom artistic procedures below to dynamically calibrate
+                a project scope quote matching Aris Grey's technical standards.
               </p>
 
               {/* Checkbox Matrix */}
@@ -168,9 +222,13 @@ export default function ServicesSection() {
                       }`}
                     >
                       {/* Check square */}
-                      <div className={`mt-0.5 p-0.5 rounded-xs flex items-center justify-center border w-4 h-4 transition-all duration-300 ${
-                        isChecked ? "bg-terracotta border-terracotta text-white" : "border-white/25 text-transparent"
-                      }`}>
+                      <div
+                        className={`mt-0.5 p-0.5 rounded-xs flex items-center justify-center border w-4 h-4 transition-all duration-300 ${
+                          isChecked
+                            ? "bg-terracotta border-terracotta text-white"
+                            : "border-white/25 text-transparent"
+                        }`}
+                      >
                         <Check className="w-3.5 h-3.5 static-color" />
                       </div>
 
@@ -214,12 +272,18 @@ export default function ServicesSection() {
               <div className="space-y-2 mb-8 bg-charcoal-soft/80 p-4 border border-white/5 rounded w-full flex flex-col items-start text-left">
                 <div className="flex justify-between w-full font-mono text-[9px] text-warm-cream/55">
                   <span>Selected artistic items:</span>
-                  <span className="text-white font-bold">{selectedAddons.length} Components</span>
+                  <span className="text-white font-bold">
+                    {selectedAddons.length} Components
+                  </span>
                 </div>
                 <div className="flex justify-between w-full font-mono text-[9px] text-warm-cream/55">
                   <span>Project Level Grade:</span>
                   <span className="text-terracotta font-bold uppercase">
-                    {calculatedTotal > 8000 ? "Cinematic Grand" : calculatedTotal > 4000 ? "Studio Premium" : "Aesthetic Basic"}
+                    {calculatedTotal > 8000
+                      ? "Cinematic Grand"
+                      : calculatedTotal > 4000
+                        ? "Studio Premium"
+                        : "Aesthetic Basic"}
                   </span>
                 </div>
               </div>
@@ -232,7 +296,8 @@ export default function ServicesSection() {
               </a>
 
               <span className="font-sans text-[9px] text-warm-cream/45 mt-4 leading-normal max-w-xs block text-center">
-                *Quotes represent initial setup rates. Distribution channels and licensing metrics are assessed during direct consultation.
+                *Quotes represent initial setup rates. Distribution channels and
+                licensing metrics are assessed during direct consultation.
               </span>
             </div>
           </div>

@@ -1,71 +1,151 @@
 import React from "react";
 import { motion } from "motion/react";
 import SectionHeader from "./SectionHeader";
-import { Film, Compass, Feather, Award, Eye, Calendar, Sparkles } from "lucide-react";
+import {
+  Film,
+  Compass,
+  Feather,
+  Award,
+  Eye,
+  Calendar,
+  Sparkles,
+  Users,
+  Target,
+  Mail,
+  BarChart2,
+} from "lucide-react";
 
 export default function AboutSection() {
   const philosophies = [
     {
-      icon: Film,
-      title: "Cinematic Rigor",
-      desc: "Every frame must support the narrative. I treat pacing, sound design, and color-grading as vital structural parameters, not decorative filters.",
+      icon: Users,
+      title: "Social Media Management",
+      desc: "Cultivating digital ecosystems through strategic orchestration. I align intentional scheduling with active community management to turn casual viewers into loyal brand advocates.",
+    },
+    {
+      icon: Sparkles,
+      title: "Content Creation",
+      desc: "Crafting high-retention visual assets. From short-form reels to polished campaign graphics, I engineer multi-format content designed to cut through daily feed noise.",
+    },
+    {
+      icon: Target,
+      title: "Digital Marketing",
+      desc: "Architecting hyper-targeted cross-channel funnels. I build scalable marketing frameworks engineered to capture market mindshare, generate high-intent leads, and unlock sustainable business growth.",
     },
     {
       icon: Feather,
-      title: "Graphic Essayist",
-      desc: "Stories deserve depth. I pair high-end videography with deeply researched narratives, combining analytical writing with visual elegance.",
+      title: "SEO Content Writing",
+      desc: "Writing at the intersection of algorithmic precision and human interest. I draft high-ranking copy and educational resources optimized for search discovery without sacrificing narrative depth.",
     },
     {
-      icon: Compass,
-      title: "True Audiences",
-      desc: "Building communities over counting raw view-counts. Every project is crafted to foster true cultural appreciation and intellectual engagement.",
+      icon: Mail,
+      title: "Email & SMS Marketing",
+      desc: "Engineering direct-to-consumer narrative loops. I design deliberate lifecycle workflows, newsletters, and SMS retention hooks that speak with absolute personal relevance.",
+    },
+    {
+      icon: BarChart2,
+      title: "Analytics & Reporting",
+      desc: "Decoding consumer behavioral data into clear operational vectors. I perform granular campaign analysis and monitor key KPIs to ensure creative execution answers directly to ROI.",
     },
   ];
 
   const milestones = [
     {
-      year: "2024",
-      title: "Winner: Best Visual Essay",
-      institution: "International Digital Media Awards",
-      description: "Recognized for 'The Geometry of Space', a full-scale digital philosophy documentary.",
+      year: "YYYY",
+      title: "Digital Marketer",
+      institution: "SOUTECH",
+      description:
+        "Managed digital marketing activities and content creation across multiple industries. Designed promotional materials using Canva, developed SEO-focused campaigns, and coordinated email, SMS, and social media strategies to drive brand growth.",
     },
     {
-      year: "2022",
-      title: "Independent Studio Launch",
-      institution: "Aris Grey Media House",
-      description: "Bootstrapped a self-sustaining creative agency, securing direct sponsorship for cinematic releases.",
+      year: "YYYY",
+      title: "Content Creator",
+      institution: "PROMAD Infotech Foundation",
+      description:
+        "Created and edited engaging photo and video content showcasing the organization's workspaces. Produced visual promotional materials to enhance brand visibility and attract potential clients.",
     },
     {
-      year: "2020",
-      title: "Director of Photography",
-      institution: "Lumina Studios",
-      description: "Directed high-end commercial campaigns and brand storytelling structures across Europe.",
+      year: "YYYY",
+      title: "Content Marketing & SEO Strategy",
+      institution: "CLACACHI ENERGY SOLUTIONS",
+      description:
+        "Developed educational and SEO-focused web and blog content centered on renewable energy, solar technology, technical training, and sustainability awareness initiatives.",
     },
     {
-      year: "2018",
-      title: "Visual Journalism degree",
-      institution: "Royal College of Art",
-      description: "Published thesis on the cognitive impact of rapid visual edits vs. slow cinematic pacing.",
+      year: "YYYY",
+      title: "Digital Content & Brand Promotion",
+      institution: "CLACACHI AGROHUB SERVICES",
+      description:
+        "Supported online visibility and brand awareness efforts through the creation of educational materials, marketing graphics, and strategic audience engagement campaigns.",
+    },
+    {
+      year: "YYYY",
+      title: "Digital Content Strategist & Marketing Support",
+      institution: "CIFSAD",
+      description:
+        "Contributed to digital content and marketing campaigns designed to increase continental awareness of tech empowerment, digital skills development, and youth initiatives across Africa.",
     },
   ];
-
   const gearList = [
-    { category: "Capturing", items: ["ARRI Alexa Mini LF", "RED V-Raptor 8K", "Leica Summilux-C Primes"] },
-    { category: "Editing & Grades", items: ["DaVinci Resolve Studio", "Dehancer Pro Film Emulation", "Premiere Pro"] },
-    { category: "Sound Design", items: ["Sennheiser MKH416", "Universal Audio Apollo", "Abbey Road Suites"] },
+    {
+      category: "Content & Design",
+      items: [
+        "Canva Design",
+        "Social Media Graphics",
+        "Digital Flyers",
+        "Promotional Materials",
+        "Brand Visuals",
+      ],
+    },
+    {
+      category: "Marketing",
+      items: [
+        "Social Media Marketing",
+        "Content Marketing",
+        "Digital Advertising",
+        "Email Marketing",
+        "SMS Marketing",
+      ],
+    },
+    {
+      category: "Content Production",
+      items: [
+        "Short-form Videos",
+        "Reels",
+        "Behind-the-Scenes Content",
+        "Script Writing",
+        "Podcast Promotion",
+      ],
+    },
+    {
+      category: "Analytics",
+      items: [
+        "Campaign Reporting",
+        "KPI Tracking",
+        "Traffic Analysis",
+        "Audience Insights",
+        "Performance Optimization",
+      ],
+    },
   ];
 
   return (
-    <section id="about" className="py-24 border-t border-copper-gold/10 relative">
-      <div className="max-w-7xl mx-auto px-6">
+    <section
+      id="about"
+      className="py-24 border-t border-copper-gold/10 relative"
+    >
+      <div className="max-w-[1440px] mx-auto px-6">
         <SectionHeader
           index="01"
-          title="Creative Philosophy & Story"
+          title="Core Services and skills"
           subtitle="Combining mathematical design grids with cinematic pacing to engineer visual narratives that command absolute focus."
         />
 
         {/* Philosophy Cards Grid */}
-        <div id="philosophies-grid" className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+        <div
+          id="philosophies-grid"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20"
+        >
           {philosophies.map((phil, idx) => (
             <div
               key={idx}
@@ -85,12 +165,12 @@ export default function AboutSection() {
         </div>
 
         {/* Detailed Chronicle & Gear Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-12 items-start relative">
           {/* Timeline Chronicle (7 Cols) */}
           <div className="lg:col-span-7 flex flex-col text-left">
             <h4 className="font-display font-semibold tracking-wider text-xs uppercase text-copper-gold mb-8 flex items-center gap-2">
               <Award className="w-4 h-4 text-terracotta" />
-              Milestones & Achievements
+              Work Experience
             </h4>
 
             <div className="relative border-l border-copper-gold/15 pl-6 ml-3 space-y-12">
@@ -119,23 +199,28 @@ export default function AboutSection() {
           </div>
 
           {/* Core Gear / Studio Rig (5 Cols) */}
-          <div className="lg:col-span-5 p-8 rounded-xl bg-charcoal-dark text-warm-cream border border-copper-gold/10 relative overflow-hidden flex flex-col text-left">
+          <div className="lg:col-span-5 p-8 rounded-xl bg-charcoal-dark text-warm-cream border border-copper-gold/10 overflow-hidden flex flex-col text-left lg:sticky relative lg:top-24 top-auto">
             <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
               <Film className="w-32 h-32 text-copper-gold" />
             </div>
 
             <h4 className="font-display font-semibold tracking-wider text-xs uppercase text-copper-gold mb-6 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-terracotta animate-pulse" />
-              THE CRUCIBLE Studio Setup
+              PROFESSIONAL SKILLSET
             </h4>
 
             <p className="font-sans text-xs text-warm-cream/70 leading-relaxed mb-6">
-              Production value matters. Here is the highly calibrated physical & digital setup used to master documentaries and architectural layout postproduction.
+              Results matter. Here is the highly calibrated strategic & creative
+              skill set used to master modern marketing, content production, and
+              campaign analytics.
             </p>
 
             <div className="space-y-6">
               {gearList.map((g, idx) => (
-                <div key={idx} className="border-b border-white/5 pb-4 last:border-0 last:pb-0">
+                <div
+                  key={idx}
+                  className="border-b border-white/5 pb-4 last:border-0 last:pb-0"
+                >
                   <span className="font-mono text-[9px] uppercase tracking-widest text-copper-gold block mb-2 font-semibold">
                     // {g.category}
                   </span>
@@ -156,7 +241,9 @@ export default function AboutSection() {
             {/* Quick quotation block */}
             <div className="mt-8 pt-6 border-t border-white/10">
               <p className="font-display italic text-xs text-copper-gold tracking-wide leading-relaxed">
-                "Our eye matches the spatial alignment. Beautiful storytelling happens when absolute visual discipline captures real human friction."
+                "Our eye matches the spatial alignment. Beautiful storytelling
+                happens when absolute visual discipline captures real human
+                friction."
               </p>
             </div>
           </div>

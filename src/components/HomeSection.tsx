@@ -1,19 +1,21 @@
 import React from "react";
 import { motion } from "motion/react";
-import { Sparkles, ArrowRight, Video, Play, ExternalLink } from "lucide-react";
+import { Sparkles, ArrowRight } from "lucide-react";
+const avatarPath = "/src/assets/images/IMG_4128.JPEG";
 
 interface HomeSectionProps {
   onNavigate: (section: string) => void;
 }
 
-export default function HomeSection({ onNavigate }: HomeSectionProps) {
+export default function HomeSection({
+  onNavigate,
+}: Readonly<HomeSectionProps>) {
   // Hardcoded or dynamically configured asset path from our generated image:
-  const avatarPath = "/src/assets/images/creator_avatar_1780564977097.png";
 
   const stats = [
-    { value: "4.8M+", label: "Subscribers & Followers" },
-    { value: "185M+", label: "Total Lifetime Views" },
-    { value: "12+", label: "International Awards" },
+    { value: "3.24k", label: "Subscribers & Followers" },
+    { value: "125k+", label: "Total Lifetime Views" },
+    { value: "12+", label: "Projects Completed" },
   ];
 
   return (
@@ -25,7 +27,7 @@ export default function HomeSection({ onNavigate }: HomeSectionProps) {
       <div className="absolute top-1/4 right-[-10%] w-[350px] h-[350px] bg-copper-gold/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-1/4 left-[-15%] w-[400px] h-[400px] bg-terracotta/5 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="max-w-[1440px] mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Intro Block (7 cols) */}
         <div className="lg:col-span-7 flex flex-col items-start text-left">
           {/* Tag */}
@@ -48,7 +50,10 @@ export default function HomeSection({ onNavigate }: HomeSectionProps) {
             className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-charcoal-dark tracking-tight leading-none uppercase mb-6"
           >
             CREATING <br />
-            <span className="font-semibold text-terracotta italic">CINEMATIC</span> <br />
+            <span className="font-semibold text-terracotta italic">
+              CINEMATIC
+            </span>{" "}
+            <br />
             PERSPECTIVES.
           </motion.h1>
 
@@ -58,7 +63,14 @@ export default function HomeSection({ onNavigate }: HomeSectionProps) {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="font-sans text-sm md:text-md text-charcoal-dark/70 leading-relaxed tracking-wide max-w-xl mb-8"
           >
-            Hi, I’m <strong className="font-medium text-charcoal-dark">Aris Grey</strong>. I’m a premium digital storyteller, filmmaker, and graphic essayist. I build narrative loops, award-winning documentaries, and design layouts that transform standard concepts into highly aesthetic human-centered visual stories.
+            Hi, I&apos;m{" "}
+            <strong className="font-medium text-charcoal-dark">
+              Ibeawuchi Oluchi
+            </strong>
+            . I&apos;m a digital strategist, content creator, and growth
+            marketer. I build narrative campaigns, high-impact social
+            frameworks, and analytical blueprints that transform raw business
+            data into highly engaging, human-centered digital experiences.
           </motion.p>
 
           <motion.div
@@ -116,7 +128,7 @@ export default function HomeSection({ onNavigate }: HomeSectionProps) {
             <div className="relative w-full h-full rounded-xl overflow-hidden bg-warm-cream">
               <img
                 src={avatarPath}
-                alt="Aris Grey Portrait"
+                alt="Ibeawuchi Oluchi Portrait"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 referrerPolicy="no-referrer"
               />
@@ -132,12 +144,6 @@ export default function HomeSection({ onNavigate }: HomeSectionProps) {
                 {/* Director viewfinder center mark */}
                 <div className="w-1.5 h-1.5 rounded-full bg-terracotta opacity-85" />
               </div>
-            </div>
-
-            {/* Interactive Badge on Profile */}
-            <div className="absolute -bottom-4 -right-4 bg-charcoal-dark border border-copper-gold/25 text-warm-cream font-mono text-[9px] tracking-widest uppercase p-3 rounded shadow-lg flex items-center gap-2">
-              <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Directing in London & NYC
             </div>
           </div>
         </motion.div>

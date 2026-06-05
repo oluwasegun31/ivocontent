@@ -1,12 +1,27 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import Navbar from "./components/Navbar";
+import Navbar, { TikTok } from "./components/Navbar";
 import HomeSection from "./components/HomeSection";
 import AboutSection from "./components/AboutSection";
 import PortfolioSection from "./components/PortfolioSection";
 import ServicesSection from "./components/ServicesSection";
 import ContactSection from "./components/ContactSection";
-import { Sparkles, ArrowRight, Instagram, Youtube, Twitter, Film, Radio, Layers, Volume2, ArrowUp } from "lucide-react";
+import {
+  Sparkles,
+  ArrowRight,
+  Instagram,
+  Youtube,
+  Twitter,
+  Film,
+  Radio,
+  Layers,
+  Volume2,
+  ArrowUp,
+  MessageCircle,
+  Linkedin,
+  Mail,
+} from "lucide-react";
+const logo = "/src/assets/images/IMG_0027.png";
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
@@ -59,7 +74,10 @@ export default function App() {
   };
 
   return (
-    <div id="app-root" className="min-h-screen bg-warm-cream text-charcoal-dark font-sans relative antialiased selection:bg-terracotta selection:text-white">
+    <div
+      id="app-root"
+      className="min-h-screen bg-warm-cream text-charcoal-dark font-sans relative antialiased selection:bg-terracotta selection:text-white"
+    >
       {/* Dynamic Splash Cinematic Intro Loader */}
       <AnimatePresence>
         {loading && (
@@ -75,18 +93,22 @@ export default function App() {
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.5 }}
-                className="w-12 h-12 rounded-full border border-copper-gold/30 flex items-center justify-center mb-6"
+                className="w-12 h-12 rounded-full overflow-hidden border border-copper-gold/30 flex items-center justify-center mb-6"
               >
-                <Sparkles className="w-5 h-5 text-terracotta animate-pulse" />
+                <img
+                  src={logo}
+                  alt="Ibeawuchi Oluchi"
+                  className="w-full h-full object-cover animate-pulse"
+                />
               </motion.div>
 
               <motion.h2
-                initial={{ opacity: 0, tracking: "0.1em" }}
-                animate={{ opacity: 1, tracking: "0.15em" }}
+                initial={{ opacity: 0, letterSpacing: "0.1em" }}
+                animate={{ opacity: 1, letterSpacing: "0.15em" }}
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="font-display font-light text-sm uppercase text-white tracking-widest"
               >
-                ARIS GREY
+                IBEAWUCHI OLUCHI
               </motion.h2>
 
               <motion.div
@@ -136,8 +158,11 @@ export default function App() {
           <ContactSection />
 
           {/* Dynamic Footer */}
-          <footer id="main-footer" className="bg-charcoal-dark text-warm-cream border-t border-white/5 py-16">
-            <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 text-left">
+          <footer
+            id="main-footer"
+            className="bg-charcoal-dark text-warm-cream border-t border-white/5 py-16"
+          >
+            <div className="max-w-[1440px] mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 text-left">
               {/* Brand Col */}
               <div className="md:col-span-5 flex flex-col items-start">
                 <div className="flex items-center gap-2 mb-4">
@@ -145,21 +170,56 @@ export default function App() {
                     <Sparkles className="w-4 h-4 text-terracotta" />
                   </div>
                   <span className="font-display font-semibold tracking-wider text-xs uppercase text-white">
-                    ARIS GREY
+                    IBEAWUCHI OLUCHI
                   </span>
                 </div>
                 <p className="font-sans text-xs text-warm-cream/60 leading-relaxed max-w-sm mb-6">
-                  Creative Director, fine-art digital essayist, and cinematic designer engineering high-performance spatial narratives. Based in London & NYC.
+                  Digital Marketer, corporate storyteller, and content
+                  strategist engineering high-performance brand narratives and
+                  multi-channel digital ecosystems. Based in Abuja.
                 </p>
                 <div className="flex gap-4 text-warm-cream/65">
-                  <a href="https://youtube.com" target="_blank" rel="noreferrer" className="hover:text-terracotta transition-colors">
-                    <Youtube className="w-4.5 h-4.5" />
+                  {/* WhatsApp */}
+                  <a
+                    href="http://wa.me/+2348145337672"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-terracotta transition-colors"
+                    title="WhatsApp Chat"
+                  >
+                    <MessageCircle className="w-4 h-4" />{" "}
+                    {/* Swap with MessageCircle if your icon pack doesn't have branded WhatsApp */}
                   </a>
-                  <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-terracotta transition-colors">
-                    <Instagram className="w-4.5 h-4.5" />
+
+                  {/* LinkedIn */}
+                  <a
+                    href="https://www.linkedin.com/in/ibeawuchi-oluchi-11a9a6309?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-terracotta transition-colors"
+                    title="LinkedIn Profile"
+                  >
+                    <Linkedin className="w-4 h-4" />
                   </a>
-                  <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-terracotta transition-colors">
-                    <Twitter className="w-4.5 h-4.5" />
+
+                  {/* TikTok */}
+                  <a
+                    href="https://tiktok.com/@iam_ivo0"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-terracotta transition-colors"
+                    title="TikTok Feed"
+                  >
+                    <TikTok className="w-4 h-4" />
+                  </a>
+
+                  {/* Email */}
+                  <a
+                    href="mailto:ibeawuchioluchi96@gmail.com"
+                    className="hover:text-terracotta transition-colors"
+                    title="Send an Email"
+                  >
+                    <Mail className="w-4 h-4" />
                   </a>
                 </div>
               </div>
@@ -170,49 +230,42 @@ export default function App() {
                   // Navigation Directory
                 </h5>
                 <ul className="space-y-2.5 font-display text-xs tracking-wider uppercase">
-                  {["home", "about", "portfolio", "services", "contact"].map((sec) => (
-                    <li key={sec}>
-                      <button
-                        onClick={() => handleNavigate(sec)}
-                        className={`hover:text-terracotta transition-colors cursor-pointer ${
-                          activeSection === sec ? "text-terracotta font-medium" : "text-warm-cream/70"
-                        }`}
-                      >
-                        {sec}
-                      </button>
-                    </li>
-                  ))}
+                  {["home", "about", "portfolio", "services", "contact"].map(
+                    (sec) => (
+                      <li key={sec}>
+                        <button
+                          onClick={() => handleNavigate(sec)}
+                          className={`hover:text-terracotta transition-colors cursor-pointer ${
+                            activeSection === sec
+                              ? "text-terracotta font-medium"
+                              : "text-warm-cream/70"
+                          }`}
+                        >
+                          {sec}
+                        </button>
+                      </li>
+                    ),
+                  )}
                 </ul>
               </div>
 
-              {/* Disclaimer / Meta parameters */}
+              {/* Brand Statement / Manifesto */}
               <div className="md:col-span-4 flex flex-col items-start justify-between">
                 <div>
                   <h5 className="font-mono text-[9px] uppercase tracking-widest text-copper-gold font-bold mb-4">
-                    // Platform Credentials
+                    // Core Philosophy
                   </h5>
-                  <div className="space-y-2 text-warm-cream/65 font-mono text-[9px]">
-                    <div className="flex gap-2">
-                      <span className="text-terracotta">CORE:</span>
-                      <span>Vite + React 19 Engine</span>
-                    </div>
-                    <div className="flex gap-2">
-                      <span className="text-terracotta">STYLING:</span>
-                      <span>Tailwind CSS v4 with Fluid Grids</span>
-                    </div>
-                    <div className="flex gap-2">
-                      <span className="text-terracotta">STATUS:</span>
-                      <span className="flex items-center gap-1">
-                        <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        Live in Production Mode
-                      </span>
-                    </div>
-                  </div>
+                  <p className="text-warm-cream/75 font-sans text-xs leading-relaxed max-w-sm">
+                    Intersecting rigorous technical execution with fluid visual
+                    aesthetics. Building digital spaces that are intentionally
+                    structured, tactile, and engineered to endure.
+                  </p>
                 </div>
 
-                <div className="pt-8 text-[9px] font-mono text-warm-cream/40 w-full border-t border-white/5 mt-6">
-                  &copy; {new Date().getFullYear()} Aris Grey Media House. All rights reserved. <br />
-                  Crafted using elite structural proportions.
+                <div className="pt-6 text-[9px] font-mono text-warm-cream/40 w-full border-t border-white/5 mt-6 flex justify-between items-center">
+                  <div className="uppercase tracking-wider">
+                    Available for Global Commissions
+                  </div>
                 </div>
               </div>
             </div>

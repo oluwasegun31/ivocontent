@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import SectionHeader from "./SectionHeader";
 import { ContactMessage, Subscriber } from "../types";
-import { Send, Mail, MapPin, Instagram, Youtube, Twitter, Radio, Check, Sparkles, Inbox } from "lucide-react";
+import { Send, Mail, MapPin, Check, Sparkles, Inbox } from "lucide-react";
 
 export default function ContactSection() {
   const [name, setName] = useState("");
@@ -70,7 +70,9 @@ export default function ContactSection() {
     };
 
     // Duplicate check
-    const isAlreadySubbed = subscribers.some((s) => s.email === newsletterEmail);
+    const isAlreadySubbed = subscribers.some(
+      (s) => s.email === newsletterEmail,
+    );
     if (!isAlreadySubbed) {
       const nextSubs = [newSubscriber, ...subscribers];
       setSubscribers(nextSubs);
@@ -92,8 +94,11 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 border-t border-copper-gold/10 relative">
-      <div className="max-w-7xl mx-auto px-6">
+    <section
+      id="contact"
+      className="py-24 border-t border-copper-gold/10 relative"
+    >
+      <div className="max-w-[1440px] mx-auto px-6">
         <SectionHeader
           index="04"
           title="Direct Collaboration Channels"
@@ -119,8 +124,11 @@ export default function ContactSection() {
                     <span className="font-mono text-[8px] text-charcoal-dark/50 uppercase leading-none">
                       Direct Email
                     </span>
-                    <a href="mailto:collab@arisgrey.com" className="font-sans text-xs hover:text-terracotta text-charcoal-dark mt-1 font-medium select-all">
-                      collab@arisgrey.com
+                    <a
+                      href="mailto:collab@arisgrey.com"
+                      className="font-sans text-xs hover:text-terracotta text-charcoal-dark mt-1 font-medium select-all"
+                    >
+                      Ibeauchioluchi96@gmail.com
                     </a>
                   </div>
                 </div>
@@ -134,7 +142,7 @@ export default function ContactSection() {
                       Headquarters
                     </span>
                     <span className="font-sans text-xs text-charcoal-dark mt-1 font-medium">
-                      Chelsea, London / Manhattan, NYC
+                      Remote / FCT Abuja, Nigeria
                     </span>
                   </div>
                 </div>
@@ -142,7 +150,7 @@ export default function ContactSection() {
             </div>
 
             {/* Newsletter Subscription Box */}
-            <div className="p-6 rounded-lg bg-warm-sand/30 border border-copper-gold/10">
+            <div className="p-6 rounded-lg bg-warm-sand/30 border border-copper-gold/10 hidden">
               <span className="font-mono text-[9px] uppercase tracking-widest text-terracotta font-bold block mb-2">
                 // CREATIVE LETTERS
               </span>
@@ -150,10 +158,15 @@ export default function ContactSection() {
                 Behind the Lens Newsletter
               </h5>
               <p className="font-sans text-xs text-charcoal-dark/65 leading-relaxed mb-6">
-                Receive monthly visual essays, camera setup reviews, and color-grading case studies delivered straight to your email inbox. No spam.
+                Receive monthly visual essays, camera setup reviews, and
+                color-grading case studies delivered straight to your email
+                inbox. No spam.
               </p>
 
-              <form onSubmit={handleNewsletterSubmit} className="flex gap-2 w-full">
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="flex gap-2 w-full"
+              >
                 <input
                   type="email"
                   placeholder="Enter email address"
@@ -187,7 +200,9 @@ export default function ContactSection() {
               {subscribers.length > 0 && (
                 <div className="mt-4 pt-3 border-t border-copper-gold/10 flex justify-between text-charcoal-dark/55 font-mono text-[8px] uppercase">
                   <span>Current Local Subscribers:</span>
-                  <span className="text-terracotta font-semibold">{subscribers.length} Registered</span>
+                  <span className="text-terracotta font-semibold">
+                    {subscribers.length} Registered
+                  </span>
                 </div>
               )}
             </div>
@@ -276,7 +291,10 @@ export default function ContactSection() {
                     className="mt-4 p-4 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 font-sans text-xs flex items-center gap-2.5 leading-normal"
                   >
                     <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Inquiry Transmission Logged! Your inquiry was added below to your Local Receipts Inbox instantly.</span>
+                    <span>
+                      Inquiry Transmission Logged! Your inquiry was added below
+                      to your Local Receipts Inbox instantly.
+                    </span>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -284,7 +302,10 @@ export default function ContactSection() {
 
             {/* Interactive Local Inbox Receipts (Simulated Secure Backend Transmissions) */}
             {sentMessages.length > 0 && (
-              <div id="local-inbox-receipts" className="p-6 rounded-xl bg-warm-sand/40 border border-copper-gold/15 flex flex-col text-left">
+              <div
+                id="local-inbox-receipts"
+                className="p-6 rounded-xl bg-warm-sand/40 border border-copper-gold/15 flex flex-col text-left"
+              >
                 <h5 className="font-display font-semibold text-[10px] uppercase text-charcoal-dark tracking-wider mb-4 flex items-center gap-1.5">
                   <Inbox className="w-4 h-4 text-terracotta" />
                   Your Local Inquiry Receipts Inbox ({sentMessages.length})
@@ -292,7 +313,10 @@ export default function ContactSection() {
 
                 <div className="space-y-4 max-h-[250px] overflow-y-auto pr-2">
                   {sentMessages.map((msg) => (
-                    <div key={msg.id} className="p-4 rounded bg-white border border-copper-gold/10 relative">
+                    <div
+                      key={msg.id}
+                      className="p-4 rounded bg-white border border-copper-gold/10 relative"
+                    >
                       <button
                         onClick={() => removeMessage(msg.id)}
                         className="absolute top-2 right-2 text-charcoal-dark/40 hover:text-terracotta text-[10px] font-mono"

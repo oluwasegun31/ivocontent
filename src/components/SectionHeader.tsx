@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "motion/react";
 
 interface SectionHeaderProps {
   index: string;
@@ -7,9 +6,16 @@ interface SectionHeaderProps {
   subtitle?: string;
 }
 
-export default function SectionHeader({ index, title, subtitle }: SectionHeaderProps) {
+export default function SectionHeader({
+  index,
+  title,
+  subtitle,
+}: Readonly<SectionHeaderProps>) {
   return (
-    <div id={`sec-header-${index}`} className="flex flex-col gap-2 mb-12 select-none">
+    <div
+      id={`sec-header-${index}`}
+      className="flex flex-col gap-2 mb-12 select-none"
+    >
       <div className="flex items-center gap-2">
         <span className="font-mono text-[10px] tracking-widest text-terracotta font-medium uppercase">
           [{index}]
