@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "motion/react";
 import { Sparkles, ArrowRight } from "lucide-react";
-const avatarPath = "/src/assets/images/IMG_4128.JPEG";
+import avatarPath from "../assets/images/IMG_4128.JPEG";
 
 interface HomeSectionProps {
   onNavigate: (section: string) => void;

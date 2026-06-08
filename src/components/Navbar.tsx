@@ -12,7 +12,7 @@ import {
   Mail,
   MessageCircle,
 } from "lucide-react";
-const logo = "/src/assets/images/IMG_0027.png";
+import logo from "../assets/images/IMG_0027.PNG";
 
 interface NavbarProps {
   activeSection: string;
